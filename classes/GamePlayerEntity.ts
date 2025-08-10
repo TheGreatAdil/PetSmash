@@ -18,7 +18,7 @@ import CoinStackEntity from './CoinStackEntity';
 import CoinEntity from './CoinEntity';
 
 const BASE_HEALTH = 100;
-const INTERACTION_RANGE = 8;
+const INTERACTION_RANGE = 15;
 
 export default class GamePlayerEntity extends DefaultPlayerEntity {
   public health: number;
@@ -79,9 +79,9 @@ export default class GamePlayerEntity extends DefaultPlayerEntity {
 
     // Spawn pet near player
     const petPosition = {
-      x: position.x + 2,
-      y: position.y,
-      z: position.z + 2
+      x: position.x + 10,
+      y: position.y + 15,
+      z: position.z + 10
     };
     this.pet.spawn(world, petPosition);
 
@@ -138,7 +138,12 @@ export default class GamePlayerEntity extends DefaultPlayerEntity {
 
     if (hitEntity instanceof CoinStackEntity) {
       // Command pet to attack this coin stack
-      this.pet.attackTarget(hitEntity);
+      if(!this.pet._isAttacking){
+        this.pet.attackTarget(hitEntity);
+      } else {
+        setTimeout(() => {this.pet.attackTarget(hitEntity)}, 15000)
+      }
+      hitEntity?.setTintColor({r: 255, g: 0, b:0});
     } else if (hitEntity instanceof CoinEntity) {
       // Player clicked directly on a coin, collect it
       hitEntity.collect(this);

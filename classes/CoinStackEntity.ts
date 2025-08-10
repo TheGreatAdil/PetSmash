@@ -54,7 +54,7 @@ export default class CoinStackEntity extends Entity {
     this.health = Math.max(0, this.health - damage);
 
     // Visual feedback
-    this.setTintColor({ r: 255, g: 200, b: 0 });
+    this.setTintColor({ r: 255, g: 0, b: 0 });
     setTimeout(() => {
       if (this.isSpawned) {
         this.setTintColor({ r: 255, g: 255, b: 255 });

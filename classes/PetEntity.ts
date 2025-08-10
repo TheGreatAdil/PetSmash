@@ -6,7 +6,10 @@ import {
   Audio,
   Vector3Like,
   QuaternionLike,
-  World
+  World,
+  Collider,
+  ColliderShape,
+  BlockType
 } from 'hytopia';
 
 import GamePlayerEntity from './GamePlayerEntity';
@@ -14,7 +17,7 @@ import CoinStackEntity from './CoinStackEntity';
 
 const PET_FOLLOW_DISTANCE = 3;
 const PET_ATTACK_DISTANCE = 1.5;
-const PET_SPEED = 4;
+const PET_SPEED = 6;
 const PET_ATTACK_DAMAGE = 10;
 const PET_ATTACK_INTERVAL_MS = 1000;
 
@@ -32,15 +35,28 @@ export default class PetEntity extends Entity {
   private _attackTarget: CoinStackEntity | undefined;
   private _lastAttackTime = 0;
   private _attackAudio: Audio;
-  private _isAttacking = false;
+  public _isAttacking = false;
 
   public constructor(options: PetEntityOptions) {
+
     super({
       name: `${options.owner.player.username}'s Pet`,
-      modelUri: options.petType === 'dragon' ? 'models/pets/dragon.gltf' : 'models/npcs/pig.gltf',
-      modelScale: 0.3,
+      modelUri: 'models/npcs/spider.gltf',
+      modelScale: 0.75,
       controller: new PathfindingEntityController(),
-      tag: 'pet'
+      tag: 'pet',
+      modelLoopedAnimations: [ 'idle' ],
+      rigidBodyOptions: {
+      colliders: [
+        {
+          shape: ColliderShape.CYLINDER,
+          radius: 0.4, // Adjust based on your cat's size
+          halfHeight: 0.6, // Adjust based on your cat's height
+          // Optional: offset if needed
+          // offset: { x: 0, y: 0, z: 0 }
+        }
+      ]
+    }
     });
 
     this.owner = options.owner;
@@ -129,10 +145,13 @@ export default class PetEntity extends Entity {
       }
       this._attackTarget = undefined;
     }
+
   }
 
   private _followOwner(controller: PathfindingEntityController) {
     const distanceToOwner = this._getDistanceTo(this.owner);
+
+    controller.face(this.owner.position, 10);
     
     if (distanceToOwner > PET_FOLLOW_DISTANCE) {
       // Move towards owner

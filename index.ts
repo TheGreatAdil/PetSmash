@@ -7,11 +7,14 @@ startServer(world => {
   // Load the map
   world.loadMap(worldMap);
 
+  world.simulation.enableDebugRendering(true);
+
   // Setup lighting for a friendly, bright environment
-  world.setAmbientLightIntensity(5);
+  world.setAmbientLightIntensity(1);
   world.setAmbientLightColor({ r: 255, g: 248, b: 220 }); // Warm ambient light
-  world.setDirectionalLightIntensity(0.8);
-  world.setDirectionalLightColor({ r: 255, g: 255, b: 255 });
+
+  world.setDirectionalLightIntensity(2);
+  world.setDirectionalLightColor({ r: 255, g: 100, b: 100 });
 
   // Setup the pet game
   GameManager.instance.setupGame(world);
