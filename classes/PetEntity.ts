@@ -41,19 +41,16 @@ export default class PetEntity extends Entity {
 
     super({
       name: `${options.owner.player.username}'s Pet`,
-      modelUri: 'models/npcs/spider.gltf',
-      modelScale: 0.75,
+      modelUri: 'models/npcs/pitlord.gltf',
+      modelScale: 1.5,
       controller: new PathfindingEntityController(),
       tag: 'pet',
       modelLoopedAnimations: [ 'idle' ],
       rigidBodyOptions: {
       colliders: [
         {
-          shape: ColliderShape.CYLINDER,
-          radius: 0.4, // Adjust based on your cat's size
-          halfHeight: 0.6, // Adjust based on your cat's height
-          // Optional: offset if needed
-          // offset: { x: 0, y: 0, z: 0 }
+          shape: ColliderShape.BLOCK,
+          halfExtents: {x: 0.75, y: 1.25, z: 1},
         }
       ]
     }
@@ -123,7 +120,6 @@ export default class PetEntity extends Entity {
           this._performAttack();
           this._lastAttackTime = now;
         }
-        
         // Face the target while attacking
         controller.face(this._attackTarget.position, PET_SPEED * 2);
       } else {
@@ -156,6 +152,9 @@ export default class PetEntity extends Entity {
     if (distanceToOwner > PET_FOLLOW_DISTANCE) {
       // Move towards owner
       controller.move(this.owner.position, PET_SPEED);
+      this.startModelLoopedAnimations(['stomp']);
+    } else {
+      this.stopAllModelAnimations(['idle']);
     }
   }
 
@@ -166,7 +165,7 @@ export default class PetEntity extends Entity {
     this._attackTarget.takeDamage(PET_ATTACK_DAMAGE, this.owner);
     
     // Play attack animation and sound
-    this.startModelOneshotAnimations(['attack']);
+    this.startModelOneshotAnimations(['slash']);
     this._attackAudio.play(this.world, true);
 
     // Update target health UI

@@ -29,6 +29,7 @@ export default class CoinStackEntity extends Entity {
       name: 'Coin Stack',
       modelUri: 'models/npcs/mindflayer.gltf',
       modelScale: 1,
+      modelLoopedAnimations: ['idle'],
       rigidBodyOptions: {
         type: RigidBodyType.FIXED
       },
