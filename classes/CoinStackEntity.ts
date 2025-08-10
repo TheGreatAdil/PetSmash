@@ -4,7 +4,8 @@ import {
   Audio,
   Vector3Like,
   QuaternionLike,
-  World
+  World,
+  ColliderShape
 } from 'hytopia';
 
 import GamePlayerEntity from './GamePlayerEntity';
@@ -27,11 +28,11 @@ export default class CoinStackEntity extends Entity {
   public constructor(options: CoinStackEntityOptions = {}) {
     super({
       name: 'Coin Stack',
-      modelUri: 'models/npcs/mindflayer.gltf',
+      modelUri: 'models/npcs/skeleton.gltf',
       modelScale: 1,
       modelLoopedAnimations: ['idle'],
       rigidBodyOptions: {
-        type: RigidBodyType.FIXED
+        type: RigidBodyType.FIXED,
       },
       tag: 'coin-stack'
     });
@@ -43,7 +44,7 @@ export default class CoinStackEntity extends Entity {
 
     this._breakAudio = new Audio({
       attachedToEntity: this,
-      uri: 'audio/sfx/coin-stack-break.mp3',
+      uri: '\audio\sfx\entity\mindflayer\mindflayer-hurt.mp3',
       loop: false,
       volume: 0.6,
     });

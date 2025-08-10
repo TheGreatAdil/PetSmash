@@ -165,7 +165,10 @@ export default class PetEntity extends Entity {
     this._attackTarget.takeDamage(PET_ATTACK_DAMAGE, this.owner);
     
     // Play attack animation and sound
-    this.startModelOneshotAnimations(['slash']);
+    const animation = Math.floor(Math.random() * 100) < 50 ? ['slash'] : ['beam'];
+    
+    this.startModelOneshotAnimations(animation);
+    console.log(animation)
     this._attackAudio.play(this.world, true);
 
     // Update target health UI
